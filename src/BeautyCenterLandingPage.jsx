@@ -146,15 +146,15 @@ export default function BeautyCenterLandingPage() {
   return (
     <div className="min-h-screen bg-[#f4f0ea] text-[#221d1d]">
       <header className="sticky top-0 z-50 border-b border-[#ddcfc3]/80 bg-[#efe5d7]/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5">
+        <div className="mx-auto flex max-w-7xl flex-nowrap items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 sm:py-5">
           <div className="flex items-center gap-3">
-            <img src={IMAGES.logo} alt="Logo Beauty Center" className="h-12 w-12 rounded-full object-cover ring-2 ring-[#d8c4ae] sm:h-14 sm:w-14" />
+            <img src={IMAGES.logo} alt="Logo Beauty Center" className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-[#d8c4ae] sm:h-14 sm:w-14" />
             <div>
-              <p className="text-xl font-semibold tracking-wide sm:text-2xl">Beauty Center</p>
-              <p className="text-sm text-[#7d6b64]">Rio Branco • AC</p>
+              <p className="whitespace-nowrap text-base font-semibold tracking-wide sm:text-2xl">Beauty Center</p>
+              <p className="whitespace-nowrap text-[11px] text-[#7d6b64] sm:text-sm">Rio Branco • AC</p>
             </div>
           </div>
-          <nav className="hidden gap-8 text-sm font-medium md:flex">
+          <nav className="flex gap-3 text-[11px] font-medium sm:gap-8 sm:text-sm">
             <a href="#servicos" className="transition hover:opacity-70">Serviços</a>
             <a href="#galeria"  className="transition hover:opacity-70">Galeria</a>
             <a href="#contato"  className="transition hover:opacity-70">Contato</a>
@@ -164,7 +164,7 @@ export default function BeautyCenterLandingPage() {
             onClick={() => trackWhatsAppClick()}
             target="_blank"
             rel="noreferrer"
-            className="w-full rounded-full bg-[#1a1717] px-5 py-3 text-center text-sm font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:scale-[1.02] sm:w-auto"
+            className="whitespace-nowrap rounded-full bg-[#1a1717] px-3 py-2 text-center text-[11px] font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:scale-[1.02] sm:px-5 sm:py-3 sm:text-sm"
           >
             Agendar no WhatsApp
           </a>
@@ -177,57 +177,57 @@ export default function BeautyCenterLandingPage() {
 
         <div className="mx-auto grid max-w-7xl grid-cols-[0.95fr_1.05fr]">
           <motion.div
-            className="bg-[#d8c4ae] px-4 py-12 sm:px-6 sm:py-14 md:px-12 md:py-24 lg:px-16"
+            className="bg-[#d8c4ae] px-3 py-6 sm:px-6 sm:py-14 md:px-12 md:py-24 lg:px-16"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             variants={fadeUp}
             custom={0}
           >
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-[#7d665d]">Bem-vinda</p>
-            <h1 className="mt-6 max-w-xl text-4xl font-bold leading-tight sm:text-5xl md:text-6xl lg:text-7xl">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#7d665d] sm:text-sm sm:tracking-[0.35em]">Bem-vinda</p>
+            <h1 className="mt-3 max-w-xl text-[26px] font-bold leading-[1.12] sm:mt-6 sm:text-5xl md:text-6xl lg:text-7xl">
               Resultados reais, atendimento premium e beleza que chama atenção.
             </h1>
-            <p className="mt-6 max-w-lg text-base leading-7 text-[#4f4541] sm:text-lg sm:leading-8">
+            <p className="mt-3 max-w-lg text-[13px] leading-5 text-[#4f4541] sm:mt-6 sm:text-lg sm:leading-8">
               No Beauty Center, cada detalhe foi pensado para entregar uma experiência sofisticada,
               acolhedora e visualmente impecável — do ambiente ao resultado final.
             </p>
-            <p className="mt-4 text-sm font-semibold text-[#4f4541]">
+            <p className="mt-3 text-[11px] font-semibold text-[#4f4541] sm:mt-4 sm:text-sm">
               ★ 4,9 no Google · 61 avaliações de clientes em Rio Branco
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 flex flex-row flex-wrap gap-2 sm:mt-8 sm:gap-3">
               <a
                 href={whatsappLink}
                 onClick={() => trackWhatsAppClick()}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex w-full items-center justify-center rounded-full bg-[#1a1717] px-6 py-4 text-base font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:scale-[1.02] sm:w-auto sm:px-7"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#1a1717] px-4 py-2.5 text-[13px] font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:scale-[1.02] sm:px-7 sm:py-4 sm:text-base"
               >
                 Quero meu horário
               </a>
               <a
                 href="#galeria"
-                className="inline-flex w-full items-center justify-center rounded-full border border-[#9a7d61] px-6 py-4 text-base font-semibold text-[#3d322f] transition duration-300 hover:-translate-y-1 hover:bg-white/40 sm:w-auto sm:px-7"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#9a7d61] px-4 py-2.5 text-[13px] font-semibold text-[#3d322f] transition duration-300 hover:-translate-y-1 hover:bg-white/40 sm:px-7 sm:py-4 sm:text-base"
               >
                 Ver estilos
               </a>
             </div>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5">
               <div>
-                <p className="text-sm uppercase tracking-[0.2em] text-[#7d665d]">Atendimento</p>
-                <p className="mt-1 text-lg font-semibold">Segunda a sábado</p>
-                <p className="text-[#5d504b]">08h às 18h</p>
+                <p className="text-[10px] uppercase tracking-[0.18em] text-[#7d665d] sm:text-sm">Atendimento</p>
+                <p className="mt-1 text-[13px] font-semibold sm:text-lg">Segunda a sábado</p>
+                <p className="text-[12px] text-[#5d504b] sm:text-base">08h às 18h</p>
               </div>
               <div>
-                <p className="text-sm uppercase tracking-[0.2em] text-[#7d665d]">Endereço</p>
-                <p className="mt-1 text-lg font-semibold">R. Áureliano Lopes, 229</p>
-                <p className="text-[#5d504b]">Manoel Julião, Rio Branco - AC</p>
+                <p className="text-[10px] uppercase tracking-[0.18em] text-[#7d665d] sm:text-sm">Endereço</p>
+                <p className="mt-1 text-[13px] font-semibold sm:text-lg">R. Áureliano Lopes, 229</p>
+                <p className="text-[12px] text-[#5d504b] sm:text-base">Manoel Julião, Rio Branco - AC</p>
               </div>
             </div>
           </motion.div>
 
           <motion.div
-            className="relative min-h-[340px] bg-[#efe7dd] sm:min-h-[420px] md:min-h-[520px]"
+            className="relative min-h-[300px] bg-[#efe7dd] sm:min-h-[420px] md:min-h-[520px]"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
@@ -241,14 +241,14 @@ export default function BeautyCenterLandingPage() {
               animate={floatAnimation}
             >
               <p className="text-sm uppercase tracking-[0.2em] text-[#8b6e57]">Beauty Center</p>
-              <p className="mt-1 text-lg font-semibold">Seu novo visual começa aqui.</p>
+              <p className="mt-1 text-[13px] font-semibold sm:text-lg">Seu novo visual começa aqui.</p>
             </motion.div>
           </motion.div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 md:py-20">
-        <div className="grid gap-8 grid-cols-4">
+      <section className="mx-auto max-w-6xl px-3 py-8 sm:px-6 sm:py-16 md:py-20">
+        <div className="grid grid-cols-4 gap-3 sm:gap-8">
           {highlights.map((item, index) => (
             <motion.div
               key={item}
@@ -260,11 +260,11 @@ export default function BeautyCenterLandingPage() {
               whileHover={{ y: -6 }}
               className="text-center"
             >
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#d7b9a7] text-2xl shadow-sm">
+              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#d7b9a7] text-base shadow-sm sm:h-16 sm:w-16 sm:text-2xl">
                 ✦
               </div>
-              <p className="mt-4 text-lg font-semibold">{item}</p>
-              <p className="mt-2 text-sm leading-6 text-[#6d615b]">
+              <p className="mt-2 text-[12px] font-semibold leading-4 sm:mt-4 sm:text-lg sm:leading-normal">{item}</p>
+              <p className="mt-1 text-[10px] leading-4 text-[#6d615b] sm:mt-2 sm:text-sm sm:leading-6">
                 Atendimento com foco em técnica, beleza e experiência acolhedora.
               </p>
             </motion.div>
@@ -272,13 +272,13 @@ export default function BeautyCenterLandingPage() {
         </div>
       </section>
 
-      <section id="servicos" className="bg-[#e9dfd3] py-14 sm:py-16 md:py-24">
+      <section id="servicos" className="bg-[#e9dfd3] py-8 sm:py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <motion.div className="text-center" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={fadeUp}>
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#8b6e57]">Serviços</p>
-            <h2 className="mt-4 text-2xl font-bold sm:text-3xl md:text-4xl">Especialidades que transformam sua imagem</h2>
+            <h2 className="mt-2 text-xl font-bold sm:mt-4 sm:text-3xl md:text-4xl">Especialidades que transformam sua imagem</h2>
           </motion.div>
-          <div className="mt-12 grid gap-6 grid-cols-3">
+          <div className="mt-6 grid grid-cols-3 gap-2 sm:mt-12 sm:gap-6">
             {services.map((service, index) => (
               <motion.div
                 key={service.title}
@@ -290,16 +290,16 @@ export default function BeautyCenterLandingPage() {
                 whileHover={{ y: -8, scale: 1.01 }}
                 className="overflow-hidden bg-[#9b7852] text-white shadow-xl"
               >
-                <img loading="lazy" src={service.image} alt={service.title} className="h-60 w-full object-cover transition duration-500 hover:scale-105 sm:h-72" />
-                <div className="p-5 sm:p-6">
-                  <h3 className="text-xl font-semibold sm:text-2xl">{service.title}</h3>
-                  <p className="mt-4 leading-7 text-white/90">{service.text}</p>
+                <img loading="lazy" src={service.image} alt={service.title} className="h-28 w-full object-cover transition duration-500 hover:scale-105 sm:h-72" />
+                <div className="p-3 sm:p-6">
+                  <h3 className="text-[13px] font-semibold leading-4 sm:text-2xl sm:leading-normal">{service.title}</h3>
+                  <p className="mt-2 text-[11px] leading-4 text-white/90 sm:mt-4 sm:text-base sm:leading-7">{service.text}</p>
                   <a
                     href={buildWhatsAppLink(service.title)}
                     onClick={() => trackWhatsAppClick(service.title)}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-5 inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#3e2f23] shadow transition duration-300 hover:-translate-y-0.5"
+                    className="mt-3 inline-flex items-center justify-center whitespace-nowrap rounded-full bg-white px-2.5 py-1.5 text-[10px] font-semibold text-[#3e2f23] shadow transition duration-300 hover:-translate-y-0.5 sm:mt-5 sm:px-5 sm:py-3 sm:text-sm"
                   >
                     Garanta seu horário
                   </a>
@@ -310,7 +310,7 @@ export default function BeautyCenterLandingPage() {
         </div>
       </section>
 
-      <section id="galeria" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 md:py-24">
+      <section id="galeria" className="mx-auto max-w-6xl px-3 py-8 sm:px-6 sm:py-16 md:py-24">
         <motion.div
           className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end"
           initial="hidden"
@@ -320,7 +320,7 @@ export default function BeautyCenterLandingPage() {
         >
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#8b6e57]">Galeria</p>
-            <h2 className="mt-4 text-2xl font-bold sm:text-3xl md:text-4xl">Veja o Beauty Center em ação</h2>
+            <h2 className="mt-2 text-xl font-bold sm:mt-4 sm:text-3xl md:text-4xl">Veja o Beauty Center em ação</h2>
           </div>
           <a
             href="https://www.instagram.com/beauty.rbr/"
@@ -332,7 +332,7 @@ export default function BeautyCenterLandingPage() {
           </a>
         </motion.div>
 
-        <div className="mt-10 grid gap-4 grid-cols-4">
+        <div className="mt-6 grid grid-cols-4 gap-2 sm:mt-10 sm:gap-4">
           {gallery.map((image, index) => (
             <motion.div
               key={image.label}
@@ -344,10 +344,10 @@ export default function BeautyCenterLandingPage() {
               whileHover={{ y: -6 }}
               className="group overflow-hidden rounded-[2rem] bg-white shadow-lg ring-1 ring-black/5"
             >
-              <div className="relative h-64 overflow-hidden sm:h-80">
+              <div className="relative h-36 overflow-hidden sm:h-80">
                 <img loading="lazy" src={image.src} alt={image.alt} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                  <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6559]">
+                  <span className="inline-flex whitespace-nowrap rounded-full bg-white/90 px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-wide text-[#8f6559] sm:px-3 sm:py-1 sm:text-xs sm:tracking-[0.18em]">
                     {image.label}
                   </span>
                 </div>
@@ -356,7 +356,7 @@ export default function BeautyCenterLandingPage() {
           ))}
         </div>
 
-        <div className="mt-12 grid gap-5 grid-cols-3">
+        <div className="mt-6 grid grid-cols-3 gap-2 sm:mt-12 sm:gap-5">
           {REELS.map((video, index) => (
             <motion.div
               key={video.title}
@@ -377,7 +377,7 @@ export default function BeautyCenterLandingPage() {
                 <div className="absolute inset-0 bg-black/25" />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <motion.div
-                    className="flex h-20 w-20 items-center justify-center rounded-full bg-[#1a1717] text-3xl text-white shadow-xl"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1a1717] text-base text-white shadow-xl sm:h-20 sm:w-20 sm:text-3xl"
                     animate={{ scale: [1, 1.04, 1] }}
                     transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
                   >
@@ -385,13 +385,13 @@ export default function BeautyCenterLandingPage() {
                   </motion.div>
                 </div>
               </button>
-              <div className="p-5 sm:p-6">
-                <h3 className="text-xl font-semibold">{video.title}</h3>
-                <p className="mt-3 text-[#6e5d57]">{video.description}</p>
+              <div className="p-3 sm:p-6">
+                <h3 className="text-[13px] font-semibold leading-4 sm:text-xl sm:leading-normal">{video.title}</h3>
+                <p className="mt-1.5 text-[11px] leading-4 text-[#6e5d57] sm:mt-3 sm:text-base sm:leading-normal">{video.description}</p>
                 <button
                   type="button"
                   onClick={() => setActiveVideo(video)}
-                  className="mt-5 inline-flex rounded-full bg-[#1a1717] px-5 py-3 text-sm font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1"
+                  className="mt-3 inline-flex whitespace-nowrap rounded-full bg-[#1a1717] px-3 py-1.5 text-[11px] font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 sm:mt-5 sm:px-5 sm:py-3 sm:text-sm"
                 >
                   Abrir vídeo
                 </button>
@@ -440,8 +440,8 @@ export default function BeautyCenterLandingPage() {
         >
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#8b6e57]">Ambiente Beauty Center</p>
-            <h2 className="mt-4 text-2xl font-bold sm:text-3xl md:text-4xl">Um espaço bonito, elegante e pensado para você se sentir bem.</h2>
-            <p className="mt-4 text-base leading-7 text-[#6e5d57] sm:text-lg sm:leading-8">
+            <h2 className="mt-2 text-xl font-bold sm:mt-4 sm:text-3xl md:text-4xl">Um espaço bonito, elegante e pensado para você se sentir bem.</h2>
+            <p className="mt-3 text-[13px] leading-5 text-[#6e5d57] sm:mt-4 sm:text-lg sm:leading-8">
               Além dos resultados, o Beauty Center entrega uma experiência sofisticada, com ambiente acolhedor,
               fachada marcante e estrutura moderna para tornar cada atendimento ainda mais especial.
             </p>
@@ -481,7 +481,7 @@ export default function BeautyCenterLandingPage() {
           variants={fadeUp}
         >
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#d9b890]">Contato</p>
-          <h2 className="mt-4 text-2xl font-bold leading-tight sm:text-3xl md:text-5xl">
+          <h2 className="mt-3 text-[26px] font-bold leading-tight sm:mt-4 sm:text-3xl md:text-5xl">
             Você merece esse cuidado. Agende seu horário e viva a experiência Beauty Center.
           </h2>
           <a
@@ -496,25 +496,25 @@ export default function BeautyCenterLandingPage() {
         </motion.div>
       </section>
 
-      <footer id="contato" className="bg-[#f4f0ea] py-12 sm:py-14">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 grid-cols-3 md:gap-10">
+      <footer id="contato" className="bg-[#f4f0ea] py-8 sm:py-14">
+        <div className="mx-auto grid max-w-6xl grid-cols-3 gap-3 px-3 sm:gap-8 sm:px-6 md:gap-10">
           <div>
             <div className="flex items-center gap-3">
-              <img src={IMAGES.logo} alt="Logo Beauty Center" className="h-14 w-14 rounded-full object-cover ring-2 ring-[#d8c4ae]" />
-              <p className="text-2xl font-semibold">Beauty Center</p>
+              <img src={IMAGES.logo} alt="Logo Beauty Center" className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-[#d8c4ae] sm:h-14 sm:w-14" />
+              <p className="text-base font-semibold sm:text-2xl">Beauty Center</p>
             </div>
-            <p className="mt-3 text-[#6d615b]">Beleza, autoestima e cuidado com toque sofisticado.</p>
+            <p className="mt-2 text-[11px] leading-4 text-[#6d615b] sm:mt-3 sm:text-base sm:leading-normal">Beleza, autoestima e cuidado com toque sofisticado.</p>
           </div>
           <div>
-            <p className="text-lg font-semibold">Contato</p>
-            <p className="mt-3 text-[#6d615b]">WhatsApp: <a href="tel:+5568999818153" className="font-semibold underline-offset-2 hover:underline">(68) 99981-8153</a></p>
-            <p className="text-[#6d615b]">Instagram: @beauty.rbr</p>
+            <p className="text-[13px] font-semibold sm:text-lg">Contato</p>
+            <p className="mt-2 text-[11px] leading-4 text-[#6d615b] sm:mt-3 sm:text-base sm:leading-normal">WhatsApp: <a href="tel:+5568999818153" className="font-semibold underline-offset-2 hover:underline">(68) 99981-8153</a></p>
+            <p className="text-[11px] leading-4 text-[#6d615b] sm:text-base sm:leading-normal">Instagram: @beauty.rbr</p>
           </div>
           <div>
-            <p className="text-lg font-semibold">Endereço</p>
-            <p className="mt-3 text-[#6d615b]">R. Áureliano Lopes, 229</p>
-            <p className="text-[#6d615b]">Manoel Julião, Rio Branco - AC</p>
-            <p className="text-[#6d615b]">CEP 69918-414</p>
+            <p className="text-[13px] font-semibold sm:text-lg">Endereço</p>
+            <p className="mt-2 text-[11px] leading-4 text-[#6d615b] sm:mt-3 sm:text-base sm:leading-normal">R. Áureliano Lopes, 229</p>
+            <p className="text-[11px] leading-4 text-[#6d615b] sm:text-base sm:leading-normal">Manoel Julião, Rio Branco - AC</p>
+            <p className="text-[11px] leading-4 text-[#6d615b] sm:text-base sm:leading-normal">CEP 69918-414</p>
           </div>
         </div>
       </footer>
