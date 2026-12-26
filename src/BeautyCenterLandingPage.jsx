@@ -154,7 +154,7 @@ export default function BeautyCenterLandingPage() {
               <p className="whitespace-nowrap text-[11px] text-[#7d6b64] sm:text-sm">Rio Branco • AC</p>
             </div>
           </div>
-          <nav className="flex gap-3 text-[11px] font-medium sm:gap-8 sm:text-sm">
+          <nav className="flex gap-2.5 text-[11px] font-medium sm:gap-8 sm:text-sm">
             <a href="#servicos" className="transition hover:opacity-70">Serviços</a>
             <a href="#galeria"  className="transition hover:opacity-70">Galeria</a>
             <a href="#contato"  className="transition hover:opacity-70">Contato</a>
@@ -166,7 +166,8 @@ export default function BeautyCenterLandingPage() {
             rel="noreferrer"
             className="whitespace-nowrap rounded-full bg-[#1a1717] px-3 py-2 text-center text-[11px] font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:scale-[1.02] sm:px-5 sm:py-3 sm:text-sm"
           >
-            Agendar no WhatsApp
+            <span className="sm:hidden">WhatsApp</span>
+            <span className="hidden sm:inline">Agendar no WhatsApp</span>
           </a>
         </div>
       </header>
@@ -185,7 +186,7 @@ export default function BeautyCenterLandingPage() {
             custom={0}
           >
             <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#7d665d] sm:text-sm sm:tracking-[0.35em]">Bem-vinda</p>
-            <h1 className="mt-3 max-w-xl text-[26px] font-bold leading-[1.12] sm:mt-6 sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="mt-3 max-w-xl text-[23px] font-bold leading-[1.12] sm:mt-6 sm:text-5xl md:text-6xl lg:text-7xl">
               Resultados reais, atendimento premium e beleza que chama atenção.
             </h1>
             <p className="mt-3 max-w-lg text-[13px] leading-5 text-[#4f4541] sm:mt-6 sm:text-lg sm:leading-8">
@@ -214,12 +215,12 @@ export default function BeautyCenterLandingPage() {
             </div>
             <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-[#7d665d] sm:text-sm">Atendimento</p>
+                <p className="text-[9px] uppercase tracking-[0.12em] text-[#7d665d] sm:text-sm sm:tracking-[0.2em]">Atendimento</p>
                 <p className="mt-1 text-[13px] font-semibold sm:text-lg">Segunda a sábado</p>
                 <p className="text-[12px] text-[#5d504b] sm:text-base">08h às 18h</p>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-[#7d665d] sm:text-sm">Endereço</p>
+                <p className="text-[9px] uppercase tracking-[0.12em] text-[#7d665d] sm:text-sm sm:tracking-[0.2em]">Endereço</p>
                 <p className="mt-1 text-[13px] font-semibold sm:text-lg">R. Áureliano Lopes, 229</p>
                 <p className="text-[12px] text-[#5d504b] sm:text-base">Manoel Julião, Rio Branco - AC</p>
               </div>
@@ -299,7 +300,7 @@ export default function BeautyCenterLandingPage() {
                     onClick={() => trackWhatsAppClick(service.title)}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-3 inline-flex items-center justify-center whitespace-nowrap rounded-full bg-white px-2.5 py-1.5 text-[10px] font-semibold text-[#3e2f23] shadow transition duration-300 hover:-translate-y-0.5 sm:mt-5 sm:px-5 sm:py-3 sm:text-sm"
+                    className="mt-3 inline-flex items-center justify-center rounded-full bg-white px-2 py-1.5 text-center text-[10px] font-semibold leading-tight text-[#3e2f23] shadow transition duration-300 hover:-translate-y-0.5 sm:mt-5 sm:px-5 sm:py-3 sm:text-sm"
                   >
                     Garanta seu horário
                   </a>
@@ -326,7 +327,7 @@ export default function BeautyCenterLandingPage() {
             href="https://www.instagram.com/beauty.rbr/"
             target="_blank"
             rel="noreferrer"
-            className="w-full rounded-full border border-[#b79c86] px-6 py-3 text-center font-semibold text-[#3e3330] transition duration-300 hover:-translate-y-1 hover:bg-[#efe5d7] sm:w-auto"
+            className="whitespace-nowrap rounded-full border border-[#b79c86] px-4 py-2 text-center text-[13px] font-semibold text-[#3e3330] transition duration-300 hover:-translate-y-1 hover:bg-[#efe5d7] sm:px-6 sm:py-3 sm:text-base"
           >
             Ver Instagram
           </a>
@@ -346,8 +347,8 @@ export default function BeautyCenterLandingPage() {
             >
               <div className="relative h-36 overflow-hidden sm:h-80">
                 <img loading="lazy" src={image.src} alt={image.alt} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                  <span className="inline-flex whitespace-nowrap rounded-full bg-white/90 px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-wide text-[#8f6559] sm:px-3 sm:py-1 sm:text-xs sm:tracking-[0.18em]">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-1.5 sm:p-4">
+                  <span className="block rounded-full bg-white/90 px-1 py-0.5 text-center text-[8px] font-semibold uppercase leading-tight tracking-wide text-[#8f6559] sm:inline-flex sm:px-3 sm:py-1 sm:text-xs sm:tracking-[0.18em]">
                     {image.label}
                   </span>
                 </div>
@@ -445,13 +446,13 @@ export default function BeautyCenterLandingPage() {
               Além dos resultados, o Beauty Center entrega uma experiência sofisticada, com ambiente acolhedor,
               fachada marcante e estrutura moderna para tornar cada atendimento ainda mais especial.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 flex flex-row flex-wrap gap-2 sm:mt-8 sm:gap-3">
               <a
                 href={whatsappLink}
                 onClick={() => trackWhatsAppClick()}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex w-full items-center justify-center rounded-full bg-[#1a1717] px-6 py-4 text-base font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:scale-[1.02] sm:w-auto sm:px-7"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#1a1717] px-4 py-2.5 text-[13px] font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:scale-[1.02] sm:px-7 sm:py-4 sm:text-base"
               >
                 Agendar visita
               </a>
@@ -459,7 +460,7 @@ export default function BeautyCenterLandingPage() {
                 href="https://www.instagram.com/beauty.rbr/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex w-full items-center justify-center rounded-full border border-[#9a7d61] px-6 py-4 text-base font-semibold text-[#3d322f] transition duration-300 hover:-translate-y-1 hover:bg-white/40 sm:w-auto sm:px-7"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#9a7d61] px-4 py-2.5 text-[13px] font-semibold text-[#3d322f] transition duration-300 hover:-translate-y-1 hover:bg-white/40 sm:px-7 sm:py-4 sm:text-base"
               >
                 Ver mais no Instagram
               </a>
