@@ -65,8 +65,43 @@ const REELS = [
 export default function BeautyCenterLandingPage() {
   const [activeVideo, setActiveVideo] = useState(null);
   const whatsappNumber = '5568999818153';
-  const whatsappText = encodeURIComponent('Olá! Vim pela landing page do Beauty Center e quero agendar meu horário.');
-  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
+
+  // Origem da visita (anúncio x orgânico) para provar de onde veio cada cliente.
+  const params = new URLSearchParams(window.location.search);
+  const utmSource = (params.get('utm_source') || '').toLowerCase();
+  const utmMedium = (params.get('utm_medium') || '').toLowerCase();
+  const utmCampaign = params.get('utm_campaign') || '';
+  const isGoogleAd = params.has('gclid') || (utmSource.includes('google') && ['cpc','ppc','paid'].includes(utmMedium));
+  const isMetaAd = params.has('fbclid') || ['instagram','facebook','meta'].some((n) => utmSource.includes(n));
+  const originLabel = isGoogleAd
+    ? 'pelo anúncio do Google'
+    : isMetaAd
+      ? 'pelo anúncio do Instagram/Facebook'
+      : utmSource
+        ? `pelo ${utmSource}`
+        : 'pelo site do Beauty Center';
+
+  const buildWhatsAppLink = (service) => {
+    const text = service
+      ? `Olá! Vim ${originLabel} e quero agendar meu horário: ${service}.`
+      : `Olá! Vim ${originLabel} e quero agendar meu horário.`;
+    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+  };
+  const whatsappLink = buildWhatsAppLink();
+
+  // Evento de conversão para o Google Tag Manager (GTM-T8HN63X8).
+  const trackWhatsAppClick = (service = 'geral') => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'whatsapp_click',
+      service,
+      origin: originLabel,
+      utm_source: utmSource || undefined,
+      utm_medium: utmMedium || undefined,
+      utm_campaign: utmCampaign || undefined,
+      gclid: params.get('gclid') || undefined,
+    });
+  };
 
   const highlights = [
     'Loiros de impacto e morena iluminada',
@@ -118,6 +153,7 @@ export default function BeautyCenterLandingPage() {
           </nav>
           <a
             href={whatsappLink}
+            onClick={() => trackWhatsAppClick()}
             target="_blank"
             rel="noreferrer"
             className="w-full rounded-full bg-[#1a1717] px-5 py-3 text-center text-sm font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:scale-[1.02] sm:w-auto"
@@ -148,9 +184,13 @@ export default function BeautyCenterLandingPage() {
               No Beauty Center, cada detalhe foi pensado para entregar uma experiência sofisticada,
               acolhedora e visualmente impecável — do ambiente ao resultado final.
             </p>
+            <p className="mt-4 text-sm font-semibold text-[#4f4541]">
+              ★ 4,9 no Google · 61 avaliações de clientes em Rio Branco
+            </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href={whatsappLink}
+                onClick={() => trackWhatsAppClick()}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex w-full items-center justify-center rounded-full bg-[#1a1717] px-6 py-4 text-base font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:scale-[1.02] sm:w-auto sm:px-7"
@@ -242,10 +282,19 @@ export default function BeautyCenterLandingPage() {
                 whileHover={{ y: -8, scale: 1.01 }}
                 className="overflow-hidden bg-[#9b7852] text-white shadow-xl"
               >
-                <img src={service.image} alt={service.title} className="h-60 w-full object-cover transition duration-500 hover:scale-105 sm:h-72" />
+                <img loading="lazy" src={service.image} alt={service.title} className="h-60 w-full object-cover transition duration-500 hover:scale-105 sm:h-72" />
                 <div className="p-5 sm:p-6">
                   <h3 className="text-xl font-semibold sm:text-2xl">{service.title}</h3>
                   <p className="mt-4 leading-7 text-white/90">{service.text}</p>
+                  <a
+                    href={buildWhatsAppLink(service.title)}
+                    onClick={() => trackWhatsAppClick(service.title)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-5 inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#3e2f23] shadow transition duration-300 hover:-translate-y-0.5"
+                  >
+                    Garanta seu horário
+                  </a>
                 </div>
               </motion.div>
             ))}
@@ -288,7 +337,7 @@ export default function BeautyCenterLandingPage() {
               className="group overflow-hidden rounded-[2rem] bg-white shadow-lg ring-1 ring-black/5"
             >
               <div className="relative h-64 overflow-hidden sm:h-80">
-                <img src={image.src} alt={image.alt} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                <img loading="lazy" src={image.src} alt={image.alt} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4">
                   <span className="inline-flex rounded-full bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#8f6559]">
                     {image.label}
@@ -316,7 +365,7 @@ export default function BeautyCenterLandingPage() {
                 onClick={() => setActiveVideo(video)}
                 className="relative block aspect-[9/16] w-full overflow-hidden bg-black text-left"
               >
-                <img src={video.poster} alt={video.title} className="h-full w-full object-cover" />
+                <img loading="lazy" src={video.poster} alt={video.title} className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-black/25" />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <motion.div
@@ -391,6 +440,7 @@ export default function BeautyCenterLandingPage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href={whatsappLink}
+                onClick={() => trackWhatsAppClick()}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex w-full items-center justify-center rounded-full bg-[#1a1717] px-6 py-4 text-base font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:scale-[1.02] sm:w-auto sm:px-7"
@@ -409,7 +459,7 @@ export default function BeautyCenterLandingPage() {
           </div>
 
           <motion.div whileHover={{ y: -6 }} className="overflow-hidden rounded-[2rem] bg-white shadow-lg ring-1 ring-black/5">
-            <img src={IMAGES.salonFront} alt="Ambiente externo do salão" className="h-full w-full object-cover" />
+            <img loading="lazy" src={IMAGES.salonFront} alt="Ambiente externo do salão" className="h-full w-full object-cover" />
           </motion.div>
         </motion.div>
       </section>
@@ -428,6 +478,7 @@ export default function BeautyCenterLandingPage() {
           </h2>
           <a
             href={whatsappLink}
+            onClick={() => trackWhatsAppClick()}
             target="_blank"
             rel="noreferrer"
             className="mt-8 inline-flex rounded-full bg-[#b89262] px-8 py-4 text-base font-semibold text-[#221d1d] shadow-xl transition duration-300 hover:-translate-y-1 hover:scale-[1.02]"
@@ -448,7 +499,7 @@ export default function BeautyCenterLandingPage() {
           </div>
           <div>
             <p className="text-lg font-semibold">Contato</p>
-            <p className="mt-3 text-[#6d615b]">WhatsApp: (68) 99981-8153</p>
+            <p className="mt-3 text-[#6d615b]">WhatsApp: <a href="tel:+5568999818153" className="font-semibold underline-offset-2 hover:underline">(68) 99981-8153</a></p>
             <p className="text-[#6d615b]">Instagram: @beauty.rbr</p>
           </div>
           <div>
