@@ -120,18 +120,21 @@ export default function BeautyCenterLandingPage() {
 
   const services = [
     {
+      id: 'loiro',
       title: 'Loiros & Morena Iluminada',
-      text: 'Técnicas personalizadas para iluminar, valorizar o rosto e entregar um visual sofisticado e moderno.',
+      text: 'Loiro e morena iluminada em Rio Branco: técnicas personalizadas para iluminar, valorizar o rosto e entregar um visual sofisticado e moderno.',
       image: IMAGES.blondeBack,
     },
     {
+      id: 'cortes',
       title: 'Cortes, Escova & Finalização',
-      text: 'Modelagens e cortes com movimento, brilho e acabamento elegante.',
+      text: 'Corte de cabelo feminino, escova e finalização em Rio Branco: modelagens com movimento, brilho e acabamento elegante.',
       image: IMAGES.blackBob,
     },
     {
+      id: 'producao',
       title: 'Produção & Transformação',
-      text: 'Resultados marcantes para quem quer sair do salão se sentindo poderosa.',
+      text: 'Produção completa em Rio Branco para ocasiões especiais: resultados marcantes para quem quer sair do salão se sentindo poderosa.',
       image: IMAGES.brunetteFace,
     },
   ];
@@ -282,6 +285,7 @@ export default function BeautyCenterLandingPage() {
           <div className="mt-6 grid grid-cols-3 gap-2 sm:mt-12 sm:gap-6">
             {services.map((service, index) => (
               <motion.div
+                id={service.id}
                 key={service.title}
                 initial="hidden"
                 whileInView="visible"
@@ -473,6 +477,55 @@ export default function BeautyCenterLandingPage() {
         </motion.div>
       </section>
 
+
+      <section id="avaliacoes" className="mx-auto max-w-6xl px-3 py-8 sm:px-6 sm:py-16">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#a67c52] sm:text-sm">Avaliações</p>
+        <h2 className="mt-2 text-xl font-bold sm:mt-4 sm:text-3xl md:text-4xl">Quem já veio, recomenda</h2>
+        <div className="mt-6 grid grid-cols-3 gap-2 sm:mt-10 sm:gap-6">
+          <div className="rounded-[1.5rem] bg-[#242120] p-3 text-center text-white shadow-lg sm:p-8">
+            <p className="text-3xl font-bold sm:text-6xl">4,9</p>
+            <p className="mt-1 text-[#d9b890] sm:text-2xl">★★★★★</p>
+            <p className="mt-1 text-[11px] leading-4 text-white/80 sm:mt-3 sm:text-base">61 avaliações no Google</p>
+          </div>
+          <figure className="col-span-2 rounded-[1.5rem] bg-white p-3 shadow-lg ring-1 ring-black/5 sm:p-8">
+            <p className="text-[#a67c52] sm:text-xl">★★★★★</p>
+            <blockquote className="mt-1 text-[13px] leading-5 sm:mt-3 sm:text-xl sm:leading-8">
+              “Muito caprichosos, serviço com excelência! Parece alguém da própria família cuidando do que é nosso! Obrigada queridos!”
+            </blockquote>
+            <figcaption className="mt-2 text-[11px] font-semibold text-[#6d615b] sm:mt-4 sm:text-sm">Michele — avaliação no Google</figcaption>
+          </figure>
+        </div>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Sal%C3%A3o+de+Beleza+Beauty+Center+R.+%C3%81ureliano+Lopes+229+Rio+Branco"
+          target="_blank"
+          rel="noreferrer"
+          className="mt-4 inline-flex whitespace-nowrap rounded-full border border-[#b79c86] px-4 py-2 text-[13px] font-semibold text-[#3e3330] transition duration-300 hover:-translate-y-1 hover:bg-[#efe5d7] sm:mt-6 sm:px-6 sm:py-3 sm:text-base"
+        >
+          Ver avaliações e como chegar
+        </a>
+      </section>
+
+      <section id="faq" className="bg-[#e9dfd3] py-8 sm:py-16">
+        <div className="mx-auto max-w-4xl px-3 sm:px-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#a67c52] sm:text-sm">Dúvidas frequentes</p>
+          <h2 className="mt-2 text-xl font-bold sm:mt-4 sm:text-3xl md:text-4xl">Antes de agendar</h2>
+          <div className="mt-6 space-y-2 sm:mt-10 sm:space-y-3">
+            {[
+              ['Preciso agendar ou posso só chegar?', 'O ideal é agendar pelo WhatsApp para garantir seu horário com a profissional certa para o seu serviço. Chama a gente e vemos o melhor dia para você.'],
+              ['Vocês avaliam meu cabelo antes do loiro?', 'Sim. Antes de clarear, avaliamos a saúde e o histórico do seu cabelo para indicar o tom e a técnica mais seguros para o seu fio.'],
+              ['Quanto custa o loiro / morena iluminada?', 'O valor depende do comprimento, da quantidade de cabelo e do resultado que você quer. Manda uma foto do seu cabelo no WhatsApp que passamos a avaliação.'],
+              ['Onde fica o salão?', 'Na R. Áureliano Lopes, 229, Manoel Julião, em Rio Branco. Atendemos de segunda a sábado, das 08h às 18h.'],
+              ['Quais serviços vocês fazem?', 'Loiros e morena iluminada, cortes, escova e finalização, produção completa para ocasiões especiais e unhas.'],
+            ].map(([pergunta, resposta]) => (
+              <details key={pergunta} className="rounded-2xl bg-white px-4 py-3 shadow ring-1 ring-black/5 sm:px-6 sm:py-4">
+                <summary className="cursor-pointer text-[13px] font-semibold sm:text-base">{pergunta}</summary>
+                <p className="mt-2 text-[12px] leading-5 text-[#6d615b] sm:text-base sm:leading-7">{resposta}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-[#242120] bg-[radial-gradient(circle_at_top_left,_rgba(175,137,94,0.28),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(175,137,94,0.2),_transparent_30%)] py-16 sm:py-20 text-white">
         <motion.div
           className="mx-auto max-w-4xl px-4 text-center sm:px-6"
@@ -519,6 +572,18 @@ export default function BeautyCenterLandingPage() {
           </div>
         </div>
       </footer>
+
+      <a
+        href={whatsappLink}
+        onClick={() => trackWhatsAppClick('flutuante')}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Falar no WhatsApp"
+        className="fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 rounded-full bg-[#1faa55] px-4 py-3 text-sm font-semibold text-white shadow-2xl transition duration-300 hover:-translate-y-1 sm:bottom-6 sm:right-6 sm:px-5"
+      >
+        <span aria-hidden="true" className="text-base leading-none">✆</span>
+        Garanta seu horário
+      </a>
     </div>
   );
 }
