@@ -73,19 +73,27 @@ export default function BeautyCenterLandingPage() {
   const utmCampaign = params.get('utm_campaign') || '';
   const isGoogleAd = params.has('gclid') || (utmSource.includes('google') && ['cpc','ppc','paid'].includes(utmMedium));
   const isMetaAd = params.has('fbclid') || ['instagram','facebook','meta'].some((n) => utmSource.includes(n));
+  // Frase de abertura do jeito que uma cliente escreveria, mas que entrega a origem.
   const originLabel = isGoogleAd
-    ? 'pelo anúncio do Google'
+    ? 'anuncio_google'
     : isMetaAd
-      ? 'pelo anúncio do Instagram/Facebook'
-      : utmSource
-        ? `pelo ${utmSource}`
-        : 'pelo site do Beauty Center';
+      ? 'anuncio_instagram_facebook'
+      : utmSource || 'site';
+  const greeting = isGoogleAd
+    ? 'Oi! Vi vocês no Google 😊'
+    : isMetaAd
+      ? 'Oi! Vi vocês no Instagram 😊'
+      : 'Oi! 😊';
+
+  const serviceMessages = {
+    'Loiros & Morena Iluminada': 'Quero fazer loiro/morena iluminada, vocês têm horário essa semana?',
+    'Cortes, Escova & Finalização': 'Quero cortar o cabelo/fazer escova, vocês têm horário essa semana?',
+    'Produção & Transformação': 'Quero fazer uma produção, vocês têm horário essa semana?',
+  };
 
   const buildWhatsAppLink = (service) => {
-    const text = service
-      ? `Olá! Vim ${originLabel} e quero agendar meu horário: ${service}.`
-      : `Olá! Vim ${originLabel} e quero agendar meu horário.`;
-    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+    const ask = serviceMessages[service] || 'Queria agendar um horário, vocês têm vaga essa semana?';
+    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`${greeting} ${ask}`)}`;
   };
   const whatsappLink = buildWhatsAppLink();
 
